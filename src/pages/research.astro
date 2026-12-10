@@ -1,26 +1,85 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AcademicProfile from '../components/AcademicProfile.astro';
 ---
-<BaseLayout title="Research | Shubham Gade" description="Research in precision irrigation, remote sensing, crop phenotyping, digital agriculture and climate-smart agriculture.">
-  <section class="page-hero"><div class="container"><div class="eyebrow">Research</div><h1>From crop measurement to management decisions.</h1><p class="lead">My research combines field and greenhouse experimentation with precision irrigation, remote sensing, crop phenotyping, geospatial analysis and data-driven methods.</p></div></section>
-  <section class="section compact"><div class="container">
-    <article class="research-theme" id="water"><div class="theme-index">01 · WATER</div><div class="theme-content"><h2>Precision Irrigation & Crop Water Management</h2><p>I investigate how irrigation strategies can improve crop productivity, water-use efficiency and physiological performance under resource-limited conditions. Current work examines interactions among irrigation regimes, biochar application and crop responses in controlled-environment bell pepper production.</p><div class="theme-tags"><span>Precision Irrigation</span><span>Deficit Irrigation</span><span>Water-Use Efficiency</span><span>Crop Water Stress</span><span>Biochar</span></div></div></article>
-    <article class="research-theme" id="sensing"><div class="theme-index">02 · SENSING</div><div class="theme-content"><h2>Remote Sensing & Crop Phenotyping</h2><p>I use proximal and UAV-based imaging to quantify crop responses that are difficult to capture through conventional measurements alone. Current work integrates RGB, thermal and multispectral imagery for monitoring crop water and nutrient status, estimating crop stress and developing image-based indicators for precision management.</p><div class="theme-tags"><span>RGB Imaging</span><span>Thermal Imaging</span><span>Multispectral</span><span>UAV</span><span>CWSI</span></div></div></article>
-    <article class="research-theme" id="digital"><div class="theme-index">03 · DIGITAL</div><div class="theme-content"><h2>AI, Computer Vision & Geospatial Analytics</h2><p>My work includes satellite imagery, Google Earth Engine, GIS platforms and deep-learning approaches for extracting agricultural information from spatial and image datasets, including soil and nutrient mapping, aquaculture detection and agricultural water-resource identification.</p><div class="theme-tags"><span>Google Earth Engine</span><span>GIS</span><span>Python</span><span>Machine Learning</span><span>Computer Vision</span></div></div></article>
-    <article class="research-theme" id="climate"><div class="theme-index">04 · CLIMATE</div><div class="theme-content"><h2>Climate-Smart Agriculture & Digital Advisory</h2><p>I am interested in the use of climate information, digital tools and agricultural advisory systems to support climate-resilient decision-making, including collaborative work on agrometeorological forecasts and farmer-oriented information services in Thailand and Vietnam.</p><div class="theme-tags"><span>Climate Services</span><span>Agrometeorology</span><span>Digital Advisory</span><span>Decision Support</span><span>Southeast Asia</span></div></div></article>
-  </div></section>
+<BaseLayout title="Research | Shubham Gade" description="Research questions, experimental methods and published work in precision irrigation, crop sensing, geospatial analysis and climate services by Shubham Gade.">
+  <div class="container academic-layout academic-research-layout">
+    <AcademicProfile />
+    <div class="academic-content">
+      <header class="academic-intro">
+        <p class="academic-kicker">Research</p>
+        <h1>From measurements to better crop-management decisions.</h1>
+        <p class="academic-lead">My research connects experimental agricultural engineering with crop sensing and spatial analysis. The central question is how observations of crops, water and nutrients can inform more resource-efficient management.</p>
+        <nav class="academic-jump-links" aria-label="Research topics">
+          <a href="#doctoral">Doctoral work</a>
+          <a href="#sensing">Crop sensing</a>
+          <a href="#digital">Geospatial research</a>
+          <a href="#climate">Climate services</a>
+        </nav>
+      </header>
 
-  <section class="section" id="doctoral"><div class="container"><div class="eyebrow">Doctoral Research</div><h2>Enhancing productivity through precision agriculture.</h2><p class="lead" style="margin-top:18px">Integrating water, soil amendments, nutrient management and crop sensing for precision bell pepper production.</p><div class="doctoral-grid">
-    <div class="doctoral-card"><div class="n">COMPONENT 01</div><h3>Irrigation × Biochar</h3><p>Growth, physiology, yield and water-use efficiency under contrasting irrigation and biochar treatments.</p></div>
-    <div class="doctoral-card"><div class="n">COMPONENT 02</div><h3>Water Stress × RGB/Thermal</h3><p>Image-based crop water-status monitoring and crop water stress index estimation.</p></div>
-    <div class="doctoral-card"><div class="n">COMPONENT 03</div><h3>Nitrogen × Biochar</h3><p>Yield, crop quality and nitrogen-use efficiency under different nutrient-management scenarios.</p></div>
-    <div class="doctoral-card"><div class="n">COMPONENT 04</div><h3>Multispectral × Machine Learning</h3><p>Prediction of leaf nitrogen concentration and crop nutrient status using image-derived information.</p></div>
-  </div></div></section>
+      <section class="academic-block academic-research-section" id="doctoral" aria-labelledby="doctoral-title">
+        <span id="water" class="academic-anchor" aria-hidden="true"></span>
+        <p class="academic-kicker">01 / Current doctoral research</p>
+        <h2 id="doctoral-title">Precision management of water and nutrients in greenhouse crops</h2>
+        <p class="academic-research-question"><strong>Research question.</strong> How do irrigation and nutrient-management strategies affect bell pepper productivity, water-use efficiency and crop physiological responses—and how can imaging help monitor these changes?</p>
+        <figure class="academic-wide-figure">
+          <img src="/images/greenhouse-fieldwork.webp" alt="Greenhouse crop research and experimental fieldwork" loading="lazy" />
+          <figcaption>Greenhouse experiments provide a controlled setting for studying crop responses to water and nutrient management.</figcaption>
+        </figure>
+        <p>My doctoral work at AIT examines irrigation regimes and biochar amendments, nitrogen-management treatments and image-based indicators of crop condition. The experiments bring together plant growth and physiological measurements with RGB, thermal and multispectral imaging.</p>
+        <div class="academic-methods">
+          <div><span>Experimental focus</span><p>Irrigation × biochar; nitrogen × biochar; bell pepper growth, physiology and productivity.</p></div>
+          <div><span>Measurements</span><p>Crop water status, resource-use efficiency, image-derived traits and nutrient indicators.</p></div>
+          <div><span>Analytical approach</span><p>Compare treatment responses and evaluate imaging and machine-learning methods for crop monitoring.</p></div>
+        </div>
+        <p class="academic-research-note">This work is ongoing. Specific findings will be linked here as they become publicly available.</p>
+        <a class="academic-text-link" href="/projects/#phd">Doctoral project and responsibilities →</a>
+      </section>
 
-  <section class="section compact"><div class="container"><div class="eyebrow">Research Workflow</div><h2>From observation to decision support.</h2><div class="process-grid">
-    <div class="process-card"><span>01</span><h3>Observe</h3><p>Field, greenhouse, plant, sensor and image measurements.</p></div>
-    <div class="process-card"><span>02</span><h3>Analyze</h3><p>Remote sensing, GIS, image processing and machine learning.</p></div>
-    <div class="process-card"><span>03</span><h3>Understand</h3><p>Crop water, nutrient, physiological and stress responses.</p></div>
-    <div class="process-card"><span>04</span><h3>Support Decisions</h3><p>Translate evidence into resource-efficient crop-management approaches.</p></div>
-  </div></div></section>
+      <section class="academic-block academic-research-section" id="sensing" aria-labelledby="sensing-title">
+        <p class="academic-kicker">02 / Crop sensing</p>
+        <h2 id="sensing-title">Remote sensing and crop phenotyping</h2>
+        <p class="academic-research-question"><strong>Research question.</strong> Which crop traits and stress responses can be captured through imagery, and how can those measurements support better agricultural decisions?</p>
+        <p>My work covers proximal and UAV-based RGB, thermal and multispectral imaging. I am particularly interested in connecting image-derived information with crop water and nutrient status, rather than treating remote sensing as an end in itself.</p>
+        <figure class="academic-wide-figure academic-sensing-figure">
+          <img src="/images/hero-drone.webp" alt="Shubham Gade operating a UAV for agricultural crop imaging" loading="lazy" />
+          <figcaption>UAV-based imaging is one of the approaches used in agricultural sensing and monitoring.</figcaption>
+        </figure>
+        <p class="academic-evidence-label">Related research</p>
+        <a class="academic-evidence-link" href="https://doi.org/10.1016/j.rsase.2024.101418" target="_blank" rel="noopener noreferrer">Advancements in UAV remote sensing for agricultural yield estimation ↗</a>
+      </section>
+
+      <section class="academic-block academic-research-section" id="digital" aria-labelledby="digital-title">
+        <p class="academic-kicker">03 / Geospatial research</p>
+        <h2 id="digital-title">Earth observation and agricultural information systems</h2>
+        <p class="academic-research-question"><strong>Research question.</strong> How can satellite observations, geospatial datasets and computational methods make agricultural stress and resource conditions easier to assess?</p>
+        <p>Before my doctoral research, I worked on the Abiotic Stress Information System (ASIS) at ICAR-NIASM. This work involved geospatial datasets and analyses relevant to soil fertility and nutrient indices, greenhouse-gas estimates and agricultural stress assessment, including AI-assisted farm-pond identification.</p>
+        <div class="academic-methods">
+          <div><span>Tools</span><p>Google Earth Engine, GIS, Earth observation and machine-learning approaches.</p></div>
+          <div><span>Application</span><p>Mapping and communicating spatial information relevant to agricultural resource management.</p></div>
+        </div>
+        <div class="academic-related-links">
+          <a class="academic-text-link" href="/projects/#asis">My contribution to ASIS →</a>
+          <a class="academic-text-link" href="https://niam.res.in/asis/" target="_blank" rel="noopener noreferrer">Official ASIS portal ↗</a>
+        </div>
+      </section>
+
+      <section class="academic-block academic-research-section" id="climate" aria-labelledby="climate-title">
+        <p class="academic-kicker">04 / Climate information</p>
+        <h2 id="climate-title">Climate services and agricultural decision support</h2>
+        <p class="academic-research-question"><strong>Research question.</strong> How can weather, climate and agronomic information become useful advisory services for farmers?</p>
+        <p>My collaborative work includes agrometeorological information services and mobile advisory systems in Thailand and Vietnam. This research connects climate information with the practical challenge of getting relevant guidance to farmers and understanding how they use it.</p>
+        <p class="academic-evidence-label">Selected publications</p>
+        <div class="academic-evidence-list">
+          <a class="academic-evidence-link" href="https://doi.org/10.1016/j.crm.2026.100919" target="_blank" rel="noopener noreferrer">The potential of weather and climate information services to support small-scale agriculture in Thailand and Vietnam ↗</a>
+          <a class="academic-evidence-link" href="https://doi.org/10.1007/s41685-026-00441-w" target="_blank" rel="noopener noreferrer">Farmer intentions to continuously use mobile apps for agrometeorological and agronomic advisory services ↗</a>
+        </div>
+        <a class="academic-text-link" href="/projects/#afas">Explore the AFAS collaboration →</a>
+      </section>
+      <section class="academic-research-end">
+        <p>For the complete and automatically updated record of my research outputs, visit the <a href="/publications/">Publications page →</a></p>
+      </section>
+    </div>
+  </div>
 </BaseLayout>
