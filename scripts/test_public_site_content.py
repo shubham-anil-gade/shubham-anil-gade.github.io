@@ -21,6 +21,20 @@ class PublicSiteContentTests(unittest.TestCase):
                 for phrase in forbidden:
                     self.assertNotIn(phrase, body)
 
+    def test_no_outdated_active_student_titles(self):
+        forbidden = (
+            "phd researcher", "phd student", "research scholar",
+            "2023–present", "current doctoral research",
+            "currently pursuing my phd",
+        )
+        source_dirs = (ROOT / "src/pages", ROOT / "src/components", ROOT / "src/layouts")
+        for directory in source_dirs:
+            for path in directory.rglob("*.astro"):
+                with self.subTest(page=str(path.relative_to(ROOT))):
+                    body = path.read_text(encoding="utf-8").casefold()
+                    for phrase in forbidden:
+                        self.assertNotIn(phrase, body)
+
     def test_reading_page_has_real_publication_links(self):
         body = (ROOT / "src/pages/posts/index.astro").read_text(encoding="utf-8")
         self.assertIn("10.1016/j.crm.2026.100919", body)
