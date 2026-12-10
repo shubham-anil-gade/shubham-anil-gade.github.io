@@ -655,3 +655,110 @@ body {
 @media (max-width: 900px) {
   .nav-links { top: 76px; max-height: calc(100dvh - 88px); overflow-y: auto; }
 }
+
+
+/* ---------- V11: more readable academic body text ----------
+   Increase secondary information and paragraph type without changing
+   the established page-title and section-heading hierarchy. */
+body {
+  font-size: 1.075rem; /* 17.2px at normal browser zoom */
+  line-height: 1.72;
+}
+
+/* Academic homepage and research: long-form reading text. */
+.academic-intro p:not(.academic-kicker),
+.academic-research-section > p:not(.academic-kicker,.academic-evidence-label),
+.academic-spotlight > p:not(.academic-kicker),
+.academic-contact-block p:not(.academic-kicker) {
+  font-size: 1.1rem;
+  line-height: 1.78;
+}
+.academic-topic small,
+.academic-methods p,
+.academic-paper p,
+.academic-research-end p {
+  font-size: 1.025rem;
+  line-height: 1.7;
+}
+.academic-evidence-link,
+.academic-actions a,
+.academic-text-link,
+.academic-jump-links a {
+  font-size: 1.025rem;
+  line-height: 1.55;
+}
+.academic-research-note {
+  font-size: 1rem !important;
+  line-height: 1.7;
+}
+.academic-methods > div > span,
+.academic-evidence-label {
+  font-size: .9rem;
+  line-height: 1.55;
+}
+.academic-wide-figure figcaption,
+.about-photo figcaption,
+.gallery-caption {
+  font-size: .95rem;
+  line-height: 1.65;
+}
+.academic-paper-year,
+.academic-topic-number {
+  font-size: .9rem;
+}
+.academic-kicker {
+  font-size: .81rem;
+}
+
+/* Academic profile: contact details and links remain readable at 100% zoom. */
+.profile-role { font-size: 1rem; line-height: 1.65; }
+.profile-place { font-size: .94rem; }
+.profile-cv,
+.profile-links a {
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.profile-links { gap: 10px; }
+
+/* About, Projects, Publications, Awards, Posts and footer. */
+.page-hero .lead {
+  font-size: clamp(1.13rem, 1.6vw, 1.25rem);
+  line-height: 1.75;
+}
+.prose p,
+.timeline-row p,
+.capability p,
+.project-detail p,
+.project-note p,
+.project-card-text p,
+.post-category p,
+.posts-empty.refined p,
+.publication-note p,
+.publication-entry p,
+.pub-row p,
+.conference-row p,
+.award-row .where,
+.contact-row {
+  font-size: 1.075rem;
+  line-height: 1.75;
+}
+.project-detail .meta,
+.fact small {
+  font-size: .98rem;
+  line-height: 1.55;
+}
+.footer p { font-size: 1.05rem; line-height: 1.7; }
+.footer a { font-size: 1rem; line-height: 1.6; }
+.footer-bottom { font-size: .95rem; }
+.nav-links { font-size: 1rem; }
+.nav-cta { font-size: .97rem; }
+
+@media (max-width: 720px) {
+  .academic-intro .academic-lead {
+    font-size: 1.16rem !important;
+    line-height: 1.7 !important;
+  }
+  .profile-role { font-size: .96rem; }
+  .profile-links a { font-size: .9rem; }
+  .profile-cv { font-size: .88rem; }
+}
