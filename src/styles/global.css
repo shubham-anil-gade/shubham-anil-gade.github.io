@@ -455,10 +455,10 @@ a:focus-visible, button:focus-visible { outline:3px solid #70a99a; outline-offse
 /* Awards use the same active green interaction language as project cards. */
 .awards-hover { border-top:0; display:grid; gap:10px; }
 .awards-hover .award-row { border:1px solid var(--line); border-radius:18px; padding:24px 26px; background:rgba(255,255,255,.46); transition:background .18s ease,color .18s ease,transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
-.awards-hover .award-row:hover, .awards-hover .award-row:focus-visible { background:var(--green); color:white; border-color:var(--green); transform:translateY(-2px); box-shadow:var(--shadow); }
-.awards-hover .award-row:hover .year, .awards-hover .award-row:focus-visible .year { color:#a8d7ca; }
-.awards-hover .award-row:hover .where, .awards-hover .award-row:focus-visible .where { color:rgba(255,255,255,.76); }
-.awards-hover .award-row:hover strong, .awards-hover .award-row:focus-visible strong { color:white; }
+.awards-hover a.award-row:hover, .awards-hover a.award-row:focus-visible { background:var(--green); color:white; border-color:var(--green); transform:translateY(-2px); box-shadow:var(--shadow); }
+.awards-hover a.award-row:hover .year, .awards-hover a.award-row:focus-visible .year { color:#a8d7ca; }
+.awards-hover a.award-row:hover .where, .awards-hover a.award-row:focus-visible .where { color:rgba(255,255,255,.76); }
+.awards-hover a.award-row:hover strong, .awards-hover a.award-row:focus-visible strong { color:white; }
 .verification-note { margin-top:22px; color:var(--muted); font-size:.9rem; max-width:850px; }
 
 /* Publication title targets remain clearly interactive without looking like generic blue links. */
@@ -761,4 +761,75 @@ body {
   .profile-role { font-size: .96rem; }
   .profile-links a { font-size: .9rem; }
   .profile-cv { font-size: .88rem; }
+}
+
+
+/* ---------- V12: publication-ready site polish ----------
+   Awards retain accessible detail type and only linked awards animate on hover. */
+.awards-full .award-row {
+  grid-template-columns: 92px minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  padding: 24px 26px;
+}
+.awards-full .award-row .year {
+  font: 700 1.04rem/1.55 Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #286451;
+}
+.awards-full .award-row strong {
+  font-size: 1.2rem;
+  font-weight: 670;
+  line-height: 1.52;
+}
+.awards-full .award-row .where {
+  font-size: 1.095rem;
+  line-height: 1.65;
+  color: #42554e;
+}
+.awards-full .award-row:not(a) { cursor: default; }
+
+/* Small dates on other pages should be readable at normal browser zoom. */
+.timeline-row .time,
+.conference-row .year,
+.project-detail .meta { font-size: 1rem; line-height: 1.65; }
+.eyebrow { font-size: .84rem; }
+
+/* The research reading page contains real published work, not placeholders. */
+.reading-list { border-top: 1px solid var(--line); }
+.reading-entry { padding: 29px 0; border-bottom: 1px solid var(--line); }
+.reading-meta { color: #286451; font-size: .99rem; font-weight: 700; margin-bottom: 12px; }
+.reading-entry h2 {
+  font-size: clamp(1.35rem, 2.15vw, 1.92rem);
+  line-height: 1.33;
+  font-weight: 660;
+  max-width: 920px;
+}
+.reading-entry h2 a:hover {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.reading-entry p {
+  margin-top: 13px;
+  font-size: 1.075rem;
+  line-height: 1.75;
+  color: #455850;
+  max-width: 790px;
+}
+.reading-more {
+  margin-top: 29px;
+  color: #455850;
+  font-size: 1.075rem;
+  line-height: 1.7;
+}
+.reading-more a { color: var(--green); font-weight: 700; }
+.reading-more a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) {
+  .awards-full .award-row { grid-template-columns: 82px minmax(0, 1fr); }
+  .awards-full .award-row .where { grid-column: 2; }
+}
+@media (max-width: 620px) {
+  .awards-full .award-row { grid-template-columns: 1fr; gap: 8px; padding: 21px; }
+  .awards-full .award-row .where { grid-column: 1; }
+  .awards-full .award-row strong { font-size: 1.12rem; }
 }
