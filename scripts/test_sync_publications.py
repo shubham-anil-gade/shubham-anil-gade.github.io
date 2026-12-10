@@ -49,6 +49,7 @@ class SyncTests(unittest.TestCase):
     def test_manual_doi(self):
         work = copy.deepcopy(WORK)
         del work["author"][0]["ORCID"]
+        work["author"][0]["given"] = "S"  # Initials alone must not confirm identity.
         self.assertIsNone(candidate(work, DOI, {"OpenAlex"}, [])[0])
         self.assertIsNotNone(candidate(work, DOI, {"owner-reviewed DOI"}, [], True)[0])
 
