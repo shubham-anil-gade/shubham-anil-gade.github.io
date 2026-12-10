@@ -52,6 +52,36 @@ class SyncTests(unittest.TestCase):
         self.assertIsNone(candidate(work, DOI, {"OpenAlex"}, [])[0])
         self.assertIsNotNone(candidate(work, DOI, {"owner-reviewed DOI"}, [], True)[0])
 
+    def test_journal_version_of_preprint(self):
+        work = copy.deepcopy(WORK)
+        del work["author"][0]["ORCID"]
+        work["title"] = ["The Potential of Weather and Climate Information Services to Support Small-Scale Agriculture in Thailand and Vietnam"]
+        preprints = [{"title": work["title"][0], "type": "Preprint",
+                      "url": "https://doi.org/10.2139/ssrn.5347196"}]
+        row, reason = candidate(work, DOI, {"OpenAlex"}, preprints)
+        self.assertEqual(reason, "eligible")
+        self.assertEqual(row["preprintDoi"], "10.2139/ssrn.5347196")
+
+    def test_journal_preprint_does_not_bypass_authorship(self):
+        work = copy.deepcopy(WORK)
+        work["title"] = ["The Potential of Weather and Climate Information Services to Support Small-Scale Agriculture in Thailand and Vietnam"]
+        work["author"][0] = {"given": "S", "family": "Gade"}
+        preprints = [{"title": work["title"][0], "type": "Preprint",
+                      "url": "https://doi.org/10.2139/ssrn.5347196"}]
+        row, reason = candidate(work, DOI, {"OpenAlex"}, preprints)
+        self.assertIsNone(row)
+        self.assertEqual(reason, "authorship not sufficiently verified")
+
+    def test_different_published_doi_still_detected_as_duplicate(self):
+        preprints = [{"title": WORK["title"][0], "type": "Journal Article",
+                      "url": "https://doi.org/10.9999/another-article"}]
+        self.assertEqual(candidate(WORK, DOI, {"ORCID"}, preprints)[1], "existing title")
+
+    def test_wrong_orcid_overrides_matching_name(self):
+        work = copy.deepcopy(WORK)
+        work["author"][0]["ORCID"] = "0000-0000-0000-0000"
+        self.assertIsNone(candidate(work, DOI, {"OpenAlex"}, [])[0])
+
     def test_related_version(self):
         work = dict(WORK, relation={"is-version-of": [{"id": "10.1234/old"}]})
         self.assertIsNone(candidate(work, DOI, {"ORCID"}, [])[0])
