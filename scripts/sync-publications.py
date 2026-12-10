@@ -24,11 +24,19 @@ def clean(value):
 def valid_doi(value):
     return bool(re.fullmatch(r"10\.\d{4,9}/[^\s<>]+", value))
 
+def full_named_author(a):
+    """Use an unambiguous full name when ORCID is supplied by OpenAlex but not Crossref."""
+    full = title_key(a.get("given", "") + " " + a.get("family", ""))
+    return full in {"shubhamanilgade", "shubhamgade"} or title_key(a.get("name", "")) in {
+        "shubhamanilgade", "shubhamgade"
+    }
+
 def named_author(a):
     given = title_key(a.get("given", ""))
-    return title_key(a.get("family", "")) == "gade" and given in {
-        "shubham", "shubhama", "shubhamanil", "sa", "s"
-    }
+    family = title_key(a.get("family", ""))
+    return full_named_author(a) or (family == "gade" and given in {
+        "shubham", "shubhamanil", "sa", "s"
+    })
 
 def same_orcid(a):
     return str(a.get("ORCID", "")).rstrip("/").rsplit("/", 1)[-1] == ORCID
@@ -57,12 +65,26 @@ def openalex():
             return records
     raise RuntimeError("OpenAlex result cap reached; review manually")
 
+def matching_preprint(title, records):
+    """Only exact normalized titles promote a preprint automatically."""
+    key = title_key(title)
+    for item in records:
+        if item.get("type", "").casefold() == "preprint" and title_key(item["title"]) == key:
+            doi = doi_key(item["url"])
+            if valid_doi(doi):
+                return doi
+    return None
+
 def duplicate(title, doi, records):
     target = title_key(title)
     for item in records:
         url = item["url"]
         if valid_doi(doi_key(url)) and doi_key(url) == doi:
             return "existing DOI"
+        # Distinct published DOI is allowed to replace an *exactly matching*
+        # earlier preprint. Preprint remains in source data for provenance.
+        if item.get("type", "").casefold() == "preprint" and title_key(item["title"]) == target:
+            continue
         other = title_key(item["title"])
         if target == other:
             return "existing title"
@@ -83,7 +105,12 @@ def candidate(work, doi, sources, existing, reviewed=False):
     authors = work.get("author") or []
     if not title or not authors or any(not format_author(a) for a in authors):
         return None, "incomplete title or authors"
-    if not any(named_author(a) and (same_orcid(a) or (not a.get("ORCID") and ("ORCID" in sources or reviewed))) for a in authors):
+    if not any(named_author(a) and (
+        same_orcid(a) or (not a.get("ORCID") and (
+            "ORCID" in sources or reviewed or
+            ("OpenAlex" in sources and full_named_author(a))
+        ))
+    ) for a in authors):
         return None, "authorship not sufficiently verified"
     relation = work.get("relation") or {}
     if any(relation.get(k) for k in ("is-preprint-of", "is-version-of", "is-replaced-by", "is-retraction-of", "is-correction-of")) or work.get("update-to") or work.get("updated-by"):
@@ -108,9 +135,13 @@ def candidate(work, doi, sources, existing, reviewed=False):
     pages = clean(work.get("page") or work.get("article-number"))
     if pages:
         venue += ", " + ("pp. " if work["type"] == "book-chapter" else "") + pages
-    return {"year": year, "title": title, "authors": ", ".join(format_author(a) for a in authors),
-            "venue": venue, "type": TYPES[work["type"]], "url": "https://doi.org/" + doi,
-            "linkLabel": "DOI"}, "eligible"
+    entry = {"year": year, "title": title, "authors": ", ".join(format_author(a) for a in authors),
+             "venue": venue, "type": TYPES[work["type"]], "url": "https://doi.org/" + doi,
+             "linkLabel": "DOI"}
+    preprint_doi = matching_preprint(title, existing) if work["type"] == "journal-article" else None
+    if preprint_doi:
+        entry["preprintDoi"] = preprint_doi
+    return entry, "eligible"
 
 def main():
     parser = argparse.ArgumentParser()
