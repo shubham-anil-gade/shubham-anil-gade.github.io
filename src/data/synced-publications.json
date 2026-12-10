@@ -16,5 +16,15 @@
     "type": "Journal Article",
     "url": "https://doi.org/10.1007/s41685-026-00441-w",
     "linkLabel": "DOI"
+  },
+  {
+    "year": 2026,
+    "title": "The potential of weather and climate information services to support small-scale agriculture in Thailand and Vietnam",
+    "authors": "Paparrizos S, Kemperman M, Auxtero KM, Gade SA, Plangklang P, Kumar U, Hoang L, Dang LQ, Himanshu SK",
+    "venue": "Climate Risk Management, 54, 100919",
+    "type": "Journal Article",
+    "url": "https://doi.org/10.1016/j.crm.2026.100919",
+    "linkLabel": "DOI",
+    "preprintDoi": "10.2139/ssrn.5347196"
   }
 ]
