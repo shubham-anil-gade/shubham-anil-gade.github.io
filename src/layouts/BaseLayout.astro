@@ -3,10 +3,10 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
 import '../styles/global.css';
-const { title = 'Shubham Gade | Agricultural Engineer & Precision Agriculture Researcher', description = 'PhD Researcher at the Asian Institute of Technology working in precision irrigation, remote sensing, crop phenotyping, geospatial analytics and digital agriculture.', image = '/images/homepage-portrait.webp' } = Astro.props;
+const { title = 'Shubham Gade | Agricultural Engineer & Precision Agriculture Researcher', description = 'Agricultural engineer and precision agriculture researcher. Completed doctoral defense at the Asian Institute of Technology, Thailand, with research in irrigation, remote sensing, crop phenotyping and digital agriculture.', image = '/images/homepage-portrait.webp' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site || Astro.url.origin);
 const structuredData = {
-  '@context':'https://schema.org','@type':'Person',name:'Shubham Anil Gade',alternateName:'Shubham Gade',jobTitle:'PhD Researcher',email:'mailto:Shubham.Gade@ait.ac.th',
+  '@context':'https://schema.org','@type':'Person',name:'Shubham Anil Gade',alternateName:'Shubham Gade',jobTitle:'Agricultural Engineer and Precision Agriculture Researcher',email:'mailto:Shubham.Gade@ait.ac.th',
   affiliation:{'@type':'CollegeOrUniversity',name:'Asian Institute of Technology',url:'https://ait.ac.th/'},
   url:'https://shubham-anil-gade.github.io',
   sameAs:['https://orcid.org/0000-0003-1671-8394','https://scholar.google.com/citations?user=HjwHs4sAAAAJ&hl=en','https://www.scopus.com/authid/detail.uri?authorId=57226315750','https://www.researchgate.net/profile/Shubham-Gade-2/research','https://www.linkedin.com/in/shubham-gade-66807215a','https://github.com/shubham-anil-gade'],

@@ -1,6 +1,6 @@
 # Shubham Gade — Academic Website
 
-Source for the academic website of **Shubham Gade**, an agricultural engineer and PhD researcher at the Asian Institute of Technology (AIT), Thailand.
+Source for the academic website of **Shubham Gade**, an agricultural engineer and precision agriculture researcher who completed his doctoral defense at the Asian Institute of Technology (AIT), Thailand, in December 2026.
 
 **Website:** https://shubham-anil-gade.github.io/
 
