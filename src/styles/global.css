@@ -609,3 +609,18 @@ body::before { display:none; }
   .academic-sidebar { grid-template-columns:80px minmax(0,1fr); gap:14px; }
   .profile-photo-link { width:80px; }
 }
+
+
+/* Sensing photo — preserve portrait framing rather than cropping the researcher. */
+.academic-sensing-figure {
+  width: min(100%, 480px);
+  margin: 22px auto 23px;
+}
+.academic-sensing-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+}
