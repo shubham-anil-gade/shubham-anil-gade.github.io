@@ -26,5 +26,23 @@
     "url": "https://doi.org/10.1016/j.crm.2026.100919",
     "linkLabel": "DOI",
     "preprintDoi": "10.2139/ssrn.5347196"
+  },
+  {
+    "year": 2027,
+    "title": "Harnessing remote sensing and geographic information systems in precision and digital agriculture",
+    "authors": "Debnath S, Madolli MJ, Gade SA, Adhikari A, Himanshu SK",
+    "venue": "Precision Technologies for Digital Agriculture, pp. 117-139",
+    "type": "Book Chapter",
+    "url": "https://doi.org/10.1016/b978-0-443-40513-6.00011-1",
+    "linkLabel": "DOI"
+  },
+  {
+    "year": 2027,
+    "title": "Prioritization of erosion-prone areas for conservation treatments using the sediment yield index: A case study of the Lower Subansiri Dam project",
+    "authors": "Talukdar MK, Wongchanla N, Rijal A, Aung TT, Gade SA, Himanshu SK",
+    "venue": "Precision Technologies for Digital Agriculture, pp. 373-389",
+    "type": "Book Chapter",
+    "url": "https://doi.org/10.1016/b978-0-443-40513-6.00012-3",
+    "linkLabel": "DOI"
   }
 ]
